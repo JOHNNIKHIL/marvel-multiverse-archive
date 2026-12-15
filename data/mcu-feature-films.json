@@ -1,0 +1,261 @@
+{
+  "dataset_name": "Marvel Studios MCU feature-film release-order starter catalogue",
+  "scope": "Only the MCU feature-film list reproduced in the official Disney+ guide. This is deliberately not represented as a complete Marvel screen-adaptation catalogue.",
+  "source_url": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order",
+  "source_revised": "2026-11-25",
+  "accessed": "2026-12-15",
+  "records": [
+    {
+      "slug": "iron-man",
+      "title": "Iron Man",
+      "releaseYear": 2008,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE ONE"
+    },
+    {
+      "slug": "the-incredible-hulk",
+      "title": "The Incredible Hulk",
+      "releaseYear": 2008,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE ONE"
+    },
+    {
+      "slug": "iron-man-2",
+      "title": "Iron Man 2",
+      "releaseYear": 2010,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE ONE"
+    },
+    {
+      "slug": "thor",
+      "title": "Thor",
+      "releaseYear": 2011,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE ONE"
+    },
+    {
+      "slug": "captain-america-the-first-avenger",
+      "title": "Captain America: The First Avenger",
+      "releaseYear": 2011,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE ONE"
+    },
+    {
+      "slug": "the-avengers",
+      "title": "The Avengers",
+      "releaseYear": 2012,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE ONE"
+    },
+    {
+      "slug": "iron-man-3",
+      "title": "Iron Man 3",
+      "releaseYear": 2013,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE TWO"
+    },
+    {
+      "slug": "thor-the-dark-world",
+      "title": "Thor: The Dark World",
+      "releaseYear": 2013,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE TWO"
+    },
+    {
+      "slug": "captain-america-the-winter-soldier",
+      "title": "Captain America: The Winter Soldier",
+      "releaseYear": 2014,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE TWO"
+    },
+    {
+      "slug": "guardians-of-the-galaxy",
+      "title": "Guardians of the Galaxy",
+      "releaseYear": 2014,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE TWO"
+    },
+    {
+      "slug": "avengers-age-of-ultron",
+      "title": "Avengers: Age of Ultron",
+      "releaseYear": 2015,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE TWO"
+    },
+    {
+      "slug": "ant-man",
+      "title": "Ant-Man",
+      "releaseYear": 2015,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE TWO"
+    },
+    {
+      "slug": "captain-america-civil-war",
+      "title": "Captain America: Civil War",
+      "releaseYear": 2016,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "doctor-strange",
+      "title": "Doctor Strange",
+      "releaseYear": 2016,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "guardians-of-the-galaxy-vol-2",
+      "title": "Guardians of the Galaxy Vol. 2",
+      "releaseYear": 2017,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "thor-ragnarok",
+      "title": "Thor: Ragnarok",
+      "releaseYear": 2017,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "black-panther",
+      "title": "Black Panther",
+      "releaseYear": 2018,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "avengers-infinity-war",
+      "title": "Avengers: Infinity War",
+      "releaseYear": 2018,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "ant-man-and-the-wasp",
+      "title": "Ant-Man and the Wasp",
+      "releaseYear": 2018,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "captain-marvel",
+      "title": "Captain Marvel",
+      "releaseYear": 2019,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "avengers-endgame",
+      "title": "Avengers: Endgame",
+      "releaseYear": 2019,
+      "status": "RELEASED",
+      "phase": "INFINITY SAGA — PHASE THREE"
+    },
+    {
+      "slug": "black-widow",
+      "title": "Black Widow",
+      "releaseYear": 2021,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FOUR"
+    },
+    {
+      "slug": "shang-chi-and-the-legend-of-the-ten-rings",
+      "title": "Shang-Chi and the Legend of the Ten Rings",
+      "releaseYear": 2021,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FOUR"
+    },
+    {
+      "slug": "eternals",
+      "title": "Eternals",
+      "releaseYear": 2021,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FOUR"
+    },
+    {
+      "slug": "doctor-strange-in-the-multiverse-of-madness",
+      "title": "Doctor Strange in the Multiverse of Madness",
+      "releaseYear": 2022,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FOUR"
+    },
+    {
+      "slug": "thor-love-and-thunder",
+      "title": "Thor: Love and Thunder",
+      "releaseYear": 2022,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FOUR"
+    },
+    {
+      "slug": "black-panther-wakanda-forever",
+      "title": "Black Panther: Wakanda Forever",
+      "releaseYear": 2022,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FOUR"
+    },
+    {
+      "slug": "ant-man-and-the-wasp-quantumania",
+      "title": "Ant-Man and the Wasp: Quantumania",
+      "releaseYear": 2023,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FIVE"
+    },
+    {
+      "slug": "guardians-of-the-galaxy-vol-3",
+      "title": "Guardians of the Galaxy Vol. 3",
+      "releaseYear": 2023,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FIVE"
+    },
+    {
+      "slug": "the-marvels",
+      "title": "The Marvels",
+      "releaseYear": 2023,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FIVE"
+    },
+    {
+      "slug": "deadpool-and-wolverine",
+      "title": "Deadpool & Wolverine",
+      "releaseYear": 2024,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FIVE"
+    },
+    {
+      "slug": "captain-america-brave-new-world",
+      "title": "Captain America: Brave New World",
+      "releaseYear": 2025,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FIVE"
+    },
+    {
+      "slug": "thunderbolts",
+      "title": "Thunderbolts*",
+      "releaseYear": 2025,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE FIVE"
+    },
+    {
+      "slug": "the-fantastic-four-first-steps",
+      "title": "The Fantastic Four: First Steps",
+      "releaseYear": 2025,
+      "status": "RELEASED",
+      "phase": "MULTIVERSE SAGA — PHASE SIX"
+    },
+    {
+      "slug": "avengers-doomsday",
+      "title": "Avengers: Doomsday",
+      "releaseYear": 2026,
+      "status": "UPCOMING",
+      "phase": "MULTIVERSE SAGA — PHASE SIX"
+    },
+    {
+      "slug": "avengers-secret-wars",
+      "title": "Avengers: Secret Wars",
+      "releaseYear": 2027,
+      "status": "ANNOUNCED",
+      "phase": "MULTIVERSE SAGA — PHASE SIX"
+    }
+  ]
+}

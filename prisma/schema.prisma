@@ -1,0 +1,845 @@
+// Marvel Multiverse Archive — Prisma ORM 7 / PostgreSQL
+// Initial foundational schema. All catalogue facts should be source-backed.
+// Generated client is placed at /generated/prisma because this project uses
+// the root-level app/ directory (not src/app/).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MediaType {
+  MOVIE
+  LIVE_ACTION_SERIES
+  LIMITED_SERIES
+  ANIMATED_SERIES
+  ANIMATED_FILM
+  TV_FILM
+  SPECIAL_PRESENTATION
+  ONE_SHOT
+  SHORT
+  WEB_SERIES
+  DOCUMENTARY
+  OTHER
+}
+
+enum MediaStatus {
+  RELEASED
+  UPCOMING
+  ANNOUNCED
+  DELAYED
+  CANCELLED
+  UNRELEASED
+  UNKNOWN
+}
+
+enum ProductionStatus {
+  IN_DEVELOPMENT
+  PRE_PRODUCTION
+  FILMING
+  POST_PRODUCTION
+  COMPLETED
+  RELEASED
+  ON_HOLD
+  CANCELLED
+  UNKNOWN
+}
+
+enum UniverseType {
+  CINEMATIC_UNIVERSE
+  TELEVISION_UNIVERSE
+  ANIMATION_UNIVERSE
+  FILM_CONTINUITY
+  MULTIVERSE_REALITY
+  SHARED_CONTINUITY
+  STANDALONE
+  OTHER
+}
+
+enum ContinuityStatus {
+  CONFIRMED
+  LIKELY
+  DISPUTED
+  UNCONFIRMED
+  NON_CANON
+  UNKNOWN
+}
+
+enum MembershipType {
+  PRIMARY
+  CROSSOVER
+  MULTIVERSE_APPEARANCE
+  FLASHBACK
+  REFERENCE_ONLY
+  UNCERTAIN
+}
+
+enum ReleaseType {
+  THEATRICAL
+  STREAMING
+  TELEVISION
+  FESTIVAL
+  DIGITAL
+  HOME_VIDEO
+  OTHER
+}
+
+enum WatchStatus {
+  NOT_STARTED
+  PLAN_TO_WATCH
+  WATCHING
+  COMPLETED
+  ON_HOLD
+  DROPPED
+  REWATCH
+  NOT_INTERESTED
+}
+
+enum CreditType {
+  CAST
+  VOICE
+  MOTION_CAPTURE
+  ARCHIVAL
+  CAMEO
+  UNRECOGNIZED
+}
+
+enum BillingType {
+  LEAD
+  SUPPORTING
+  GUEST
+  CAMEO
+  UN_CREDITED
+  UNKNOWN
+}
+
+enum CrewDepartment {
+  DIRECTING
+  WRITING
+  PRODUCTION
+  CINEMATOGRAPHY
+  EDITING
+  MUSIC
+  ART
+  COSTUME
+  SOUND
+  VISUAL_EFFECTS
+  STUNTS
+  OTHER
+}
+
+enum AppearanceType {
+  ON_SCREEN
+  VOICE_ONLY
+  ARCHIVAL_FOOTAGE
+  MENTIONED
+  PHOTO_OR_RECORDING
+  DREAM_OR_VISION
+  OTHER
+}
+
+enum SourceType {
+  OFFICIAL_STUDIO
+  OFFICIAL_STREAMER
+  OFFICIAL_PRESS_RELEASE
+  INTERVIEW
+  INDUSTRY_PUBLICATION
+  DATABASE
+  NEWS
+  BOOK
+  FAN_REFERENCE
+  OTHER
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  CONFLICTING
+  REJECTED
+  OUTDATED
+}
+
+enum ClaimType {
+  RELEASE_DATE
+  PRODUCTION_STATUS
+  CAST_CREDIT
+  CHARACTER_IDENTITY
+  CONTINUITY
+  UNIVERSE_MEMBERSHIP
+  SYNOPSIS
+  RUNTIME
+  CREW_CREDIT
+  OTHER
+}
+
+enum TagCategory {
+  GENRE
+  THEME
+  TONE
+  CHARACTER
+  STORY_ELEMENT
+  ERA
+  AUDIENCE
+  OTHER
+}
+
+enum CollectionVisibility {
+  PRIVATE
+  UNLISTED
+  PUBLIC
+}
+
+enum RecommendationFeedbackType {
+  LIKE
+  DISLIKE
+  ALREADY_WATCHED
+  NOT_RELEVANT
+  SAVE_FOR_LATER
+}
+
+model User {
+  id                    String   @id @default(uuid()) @db.Uuid
+  authSubject           String?  @unique
+  email                 String?  @unique
+  displayName           String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  mediaStates           UserMediaState[]
+  watchSessions         WatchSession[]
+  episodeProgress       EpisodeProgress[]
+  mediaFavourites       UserMediaFavourite[]
+  personFavourites      UserPersonFavourite[]
+  characterFavourites   UserCharacterFavourite[]
+  universeFavourites    UserUniverseFavourite[]
+  collections           UserCollection[]
+  preferences           UserPreference[]
+  recommendationRuns    RecommendationRun[]
+  recommendationFeedback RecommendationFeedback[]
+
+  @@map("users")
+}
+
+model MediaItem {
+  id                    String            @id @default(uuid()) @db.Uuid
+  slug                  String            @unique
+  title                 String
+  originalTitle         String?
+  sortTitle             String?
+  synopsis              String?           @db.Text
+  mediaType             MediaType
+  status                MediaStatus       @default(UNKNOWN)
+  productionStatus      ProductionStatus  @default(UNKNOWN)
+  releaseYear           Int?
+  firstReleaseDate      DateTime?         @db.Date
+  lastReleaseDate       DateTime?         @db.Date
+  announcedDate         DateTime?         @db.Date
+  expectedReleaseDate   DateTime?         @db.Date
+  runtimeMinutes        Int?
+  originalLanguage      String?
+  countryOfOrigin       String?
+  officialWebsite       String?
+  posterUrl             String?
+  backdropUrl           String?
+  trailerUrl            String?
+  contentRating         String?
+  isMarvelProduced      Boolean           @default(false)
+  isMarvelBased         Boolean           @default(true)
+  isFeatured            Boolean           @default(false)
+  catalogueNotes        String?           @db.Text
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  externalIds           MediaExternalId[]
+  releases              MediaRelease[]
+  seasons               Season[]
+  universeMemberships   MediaUniverseMembership[]
+  timelineEvents        TimelineEvent[]
+  outgoingRelationships MediaRelationship[] @relation("MediaRelationshipSource")
+  incomingRelationships MediaRelationship[] @relation("MediaRelationshipTarget")
+  castCredits           CastCredit[]
+  crewCredits           CrewCredit[]
+  characterAppearances  CharacterAppearance[]
+  userStates            UserMediaState[]
+  watchSessions         WatchSession[]
+  favourites            UserMediaFavourite[]
+  collectionEntries     CollectionMediaItem[]
+  tags                  MediaTagAssignment[]
+  sourceClaims          SourceClaim[]
+  recommendationItems   RecommendationItem[]
+
+  @@index([mediaType, status])
+  @@index([releaseYear])
+  @@index([title])
+  @@map("media_items")
+}
+
+model MediaExternalId {
+  id          String   @id @default(uuid()) @db.Uuid
+  mediaItemId String   @db.Uuid
+  provider    String
+  externalId  String
+  externalUrl String?
+  createdAt   DateTime @default(now())
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, externalId])
+  @@index([mediaItemId])
+  @@map("media_external_ids")
+}
+
+model MediaRelease {
+  id              String      @id @default(uuid()) @db.Uuid
+  mediaItemId     String      @db.Uuid
+  releaseType     ReleaseType
+  countryCode     String?
+  releaseDate     DateTime?   @db.Date
+  platform        String?
+  regionNotes     String?
+  sourceId        String?     @db.Uuid
+  mediaItem       MediaItem   @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  source          Source?     @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([mediaItemId, releaseDate])
+  @@map("media_releases")
+}
+
+model Season {
+  id              String     @id @default(uuid()) @db.Uuid
+  mediaItemId     String     @db.Uuid
+  seasonNumber    Int
+  title           String?
+  synopsis        String?    @db.Text
+  releaseDate     DateTime?  @db.Date
+  episodeCount    Int?
+  mediaItem       MediaItem  @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  episodes        Episode[]
+
+  @@unique([mediaItemId, seasonNumber])
+  @@map("seasons")
+}
+
+model Episode {
+  id              String      @id @default(uuid()) @db.Uuid
+  seasonId        String      @db.Uuid
+  episodeNumber   Int
+  title           String
+  synopsis        String?     @db.Text
+  releaseDate     DateTime?   @db.Date
+  runtimeMinutes  Int?
+  stillUrl        String?
+  season          Season      @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  progress        EpisodeProgress[]
+  watchSessions   WatchSession[]
+  characterAppearances CharacterAppearance[]
+
+  @@unique([seasonId, episodeNumber])
+  @@index([releaseDate])
+  @@map("episodes")
+}
+
+model Universe {
+  id              String        @id @default(uuid()) @db.Uuid
+  slug            String        @unique
+  name            String
+  shortName       String?
+  description     String?       @db.Text
+  universeType    UniverseType  @default(OTHER)
+  parentUniverseId String?      @db.Uuid
+  isOfficial      Boolean       @default(false)
+  sourceNotes     String?       @db.Text
+  parentUniverse  Universe?     @relation("UniverseHierarchy", fields: [parentUniverseId], references: [id], onDelete: SetNull)
+  childUniverses  Universe[]    @relation("UniverseHierarchy")
+  memberships     MediaUniverseMembership[]
+  timelines       Timeline[]
+  favourites      UserUniverseFavourite[]
+
+  @@map("universes")
+}
+
+model Continuity {
+  id              String           @id @default(uuid()) @db.Uuid
+  slug            String           @unique
+  name            String
+  description     String?          @db.Text
+  status           ContinuityStatus @default(UNKNOWN)
+  sourceNotes     String?          @db.Text
+  memberships     MediaUniverseMembership[]
+
+  @@map("continuities")
+}
+
+model MediaUniverseMembership {
+  id              String         @id @default(uuid()) @db.Uuid
+  mediaItemId     String         @db.Uuid
+  universeId      String         @db.Uuid
+  continuityId    String?        @db.Uuid
+  membershipType  MembershipType @default(PRIMARY)
+  continuityStatus ContinuityStatus @default(UNKNOWN)
+  isPrimary       Boolean        @default(false)
+  notes           String?        @db.Text
+  mediaItem       MediaItem      @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  universe        Universe       @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  continuity      Continuity?    @relation(fields: [continuityId], references: [id], onDelete: SetNull)
+
+  @@unique([mediaItemId, universeId, membershipType])
+  @@index([universeId, isPrimary])
+  @@map("media_universe_memberships")
+}
+
+model Timeline {
+  id              String       @id @default(uuid()) @db.Uuid
+  universeId      String?      @db.Uuid
+  slug            String       @unique
+  name            String
+  description     String?      @db.Text
+  timelineType    String?
+  universe        Universe?    @relation(fields: [universeId], references: [id], onDelete: SetNull)
+  events          TimelineEvent[]
+
+  @@map("timelines")
+}
+
+model TimelineEvent {
+  id              String      @id @default(uuid()) @db.Uuid
+  timelineId      String      @db.Uuid
+  mediaItemId     String?     @db.Uuid
+  eventTitle      String
+  eventDescription String?    @db.Text
+  storyStart      String?
+  storyEnd        String?
+  sortOrder       Int
+  datePrecision   String?
+  notes           String?     @db.Text
+  timeline        Timeline    @relation(fields: [timelineId], references: [id], onDelete: Cascade)
+  mediaItem       MediaItem?  @relation(fields: [mediaItemId], references: [id], onDelete: SetNull)
+
+  @@index([timelineId, sortOrder])
+  @@map("timeline_events")
+}
+
+model MediaRelationship {
+  id              String    @id @default(uuid()) @db.Uuid
+  sourceMediaId   String    @db.Uuid
+  targetMediaId   String    @db.Uuid
+  relationship    String
+  description     String?   @db.Text
+  confidence      Float?
+  sourceId        String?   @db.Uuid
+  sourceMedia     MediaItem @relation("MediaRelationshipSource", fields: [sourceMediaId], references: [id], onDelete: Cascade)
+  targetMedia     MediaItem @relation("MediaRelationshipTarget", fields: [targetMediaId], references: [id], onDelete: Cascade)
+  source          Source?   @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@unique([sourceMediaId, targetMediaId, relationship])
+  @@map("media_relationships")
+}
+
+model Person {
+  id              String       @id @default(uuid()) @db.Uuid
+  slug            String       @unique
+  fullName        String
+  sortName        String?
+  biography       String?      @db.Text
+  birthDate       DateTime?    @db.Date
+  deathDate       DateTime?    @db.Date
+  nationality     String?
+  profileImageUrl String?
+  officialWebsite String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  externalIds     PersonExternalId[]
+  castCredits     CastCredit[]
+  crewCredits     CrewCredit[]
+  favourites      UserPersonFavourite[]
+  sourceClaims    SourceClaim[]
+
+  @@index([fullName])
+  @@map("people")
+}
+
+model PersonExternalId {
+  id          String   @id @default(uuid()) @db.Uuid
+  personId    String   @db.Uuid
+  provider    String
+  externalId  String
+  externalUrl String?
+  person      Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, externalId])
+  @@map("person_external_ids")
+}
+
+model Character {
+  id              String       @id @default(uuid()) @db.Uuid
+  slug            String       @unique
+  name            String
+  description     String?      @db.Text
+  species         String?
+  firstAppearance String?
+  imageUrl        String?
+  aliases         CharacterAlias[]
+  castCredits     CastCredit[]
+  appearances     CharacterAppearance[]
+  favourites      UserCharacterFavourite[]
+  sourceClaims    SourceClaim[]
+
+  @@index([name])
+  @@map("characters")
+}
+
+model CharacterAlias {
+  id          String    @id @default(uuid()) @db.Uuid
+  characterId String    @db.Uuid
+  alias       String
+  context     String?
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@unique([characterId, alias])
+  @@map("character_aliases")
+}
+
+model CastCredit {
+  id              String       @id @default(uuid()) @db.Uuid
+  mediaItemId     String       @db.Uuid
+  personId        String       @db.Uuid
+  characterId     String?      @db.Uuid
+  characterNameAsCredited String?
+  creditType      CreditType   @default(CAST)
+  billingType     BillingType  @default(UNKNOWN)
+  billingOrder    Int?
+  isVoiceRole     Boolean      @default(false)
+  isUncredited    Boolean      @default(false)
+  notes           String?      @db.Text
+  mediaItem       MediaItem    @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  person          Person       @relation(fields: [personId], references: [id], onDelete: Cascade)
+  character       Character?   @relation(fields: [characterId], references: [id], onDelete: SetNull)
+
+  @@index([mediaItemId, billingOrder])
+  @@index([personId])
+  @@index([characterId])
+  @@map("cast_credits")
+}
+
+model CharacterAppearance {
+  id              String          @id @default(uuid()) @db.Uuid
+  characterId     String          @db.Uuid
+  mediaItemId     String          @db.Uuid
+  episodeId       String?         @db.Uuid
+  appearanceType  AppearanceType  @default(ON_SCREEN)
+  notes           String?         @db.Text
+  character       Character       @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  mediaItem       MediaItem       @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  episode         Episode?        @relation(fields: [episodeId], references: [id], onDelete: SetNull)
+
+  @@index([characterId, mediaItemId])
+  @@map("character_appearances")
+}
+
+model CrewCredit {
+  id              String         @id @default(uuid()) @db.Uuid
+  mediaItemId     String         @db.Uuid
+  personId        String         @db.Uuid
+  department      CrewDepartment @default(OTHER)
+  jobTitle        String
+  isKeyCrew       Boolean        @default(false)
+  notes           String?        @db.Text
+  mediaItem       MediaItem      @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  person          Person         @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@index([mediaItemId, department])
+  @@index([personId])
+  @@map("crew_credits")
+}
+
+model UserMediaState {
+  id              String      @id @default(uuid()) @db.Uuid
+  userId          String      @db.Uuid
+  mediaItemId     String      @db.Uuid
+  status          WatchStatus @default(NOT_STARTED)
+  startedAt       DateTime?
+  completedAt     DateTime?
+  lastWatchedAt   DateTime?
+  personalRating  Decimal?    @db.Decimal(3, 1)
+  review           String?    @db.Text
+  privateNotes    String?     @db.Text
+  rewatchCount    Int         @default(0)
+  isFavourite     Boolean     @default(false)
+  updatedAt       DateTime    @updatedAt
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaItem       MediaItem   @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  watchSessions   WatchSession[]
+
+  @@unique([userId, mediaItemId])
+  @@index([userId, status])
+  @@map("user_media_states")
+}
+
+model WatchSession {
+  id              String        @id @default(uuid()) @db.Uuid
+  userId          String        @db.Uuid
+  mediaItemId     String        @db.Uuid
+  episodeId       String?       @db.Uuid
+  userMediaStateId String?      @db.Uuid
+  watchedAt       DateTime      @default(now())
+  minutesWatched  Int?
+  sessionType     String?
+  notes           String?       @db.Text
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaItem       MediaItem     @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  episode         Episode?      @relation(fields: [episodeId], references: [id], onDelete: SetNull)
+  userMediaState  UserMediaState? @relation(fields: [userMediaStateId], references: [id], onDelete: SetNull)
+
+  @@index([userId, watchedAt])
+  @@index([mediaItemId, watchedAt])
+  @@map("watch_sessions")
+}
+
+model EpisodeProgress {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @db.Uuid
+  episodeId       String    @db.Uuid
+  isWatched       Boolean   @default(false)
+  watchedAt       DateTime?
+  rating          Decimal?  @db.Decimal(3, 1)
+  notes           String?   @db.Text
+  updatedAt       DateTime  @updatedAt
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episode         Episode   @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, episodeId])
+  @@index([userId, isWatched])
+  @@map("episode_progress")
+}
+
+model UserMediaFavourite {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  mediaItemId String    @db.Uuid
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mediaItemId])
+  @@map("user_media_favourites")
+}
+
+model UserPersonFavourite {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  personId  String   @db.Uuid
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  person    Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, personId])
+  @@map("user_person_favourites")
+}
+
+model UserCharacterFavourite {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  characterId String    @db.Uuid
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, characterId])
+  @@map("user_character_favourites")
+}
+
+model UserUniverseFavourite {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  universeId  String    @db.Uuid
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  universe    Universe  @relation(fields: [universeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, universeId])
+  @@map("user_universe_favourites")
+}
+
+model UserCollection {
+  id          String              @id @default(uuid()) @db.Uuid
+  userId      String              @db.Uuid
+  name        String
+  slug        String
+  description String?             @db.Text
+  visibility  CollectionVisibility @default(PRIVATE)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  user        User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       CollectionMediaItem[]
+
+  @@unique([userId, slug])
+  @@map("user_collections")
+}
+
+model CollectionMediaItem {
+  id           String        @id @default(uuid()) @db.Uuid
+  collectionId String        @db.Uuid
+  mediaItemId  String        @db.Uuid
+  sortOrder    Int           @default(0)
+  note         String?       @db.Text
+  addedAt      DateTime      @default(now())
+  collection   UserCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  mediaItem    MediaItem     @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, mediaItemId])
+  @@index([collectionId, sortOrder])
+  @@map("collection_media_items")
+}
+
+model MediaTag {
+  id          String      @id @default(uuid()) @db.Uuid
+  slug        String      @unique
+  name        String
+  category    TagCategory @default(OTHER)
+  description String?    @db.Text
+  assignments MediaTagAssignment[]
+
+  @@map("media_tags")
+}
+
+model MediaTagAssignment {
+  id          String    @id @default(uuid()) @db.Uuid
+  mediaItemId String    @db.Uuid
+  tagId       String    @db.Uuid
+  confidence  Float?
+  sourceId    String?   @db.Uuid
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  tag         MediaTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  source      Source?   @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@unique([mediaItemId, tagId])
+  @@map("media_tag_assignments")
+}
+
+model UserPreference {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  key         String
+  value       Json
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+  @@map("user_preferences")
+}
+
+model RecommendationRun {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  algorithm   String
+  version     String?
+  context     Json?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       RecommendationItem[]
+
+  @@index([userId, createdAt])
+  @@map("recommendation_runs")
+}
+
+model RecommendationItem {
+  id                 String              @id @default(uuid()) @db.Uuid
+  recommendationRunId String              @db.Uuid
+  mediaItemId        String              @db.Uuid
+  rank               Int
+  score              Float
+  explanation        String?             @db.Text
+  run                RecommendationRun   @relation(fields: [recommendationRunId], references: [id], onDelete: Cascade)
+  mediaItem          MediaItem            @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  feedback           RecommendationFeedback[]
+
+  @@unique([recommendationRunId, mediaItemId])
+  @@unique([recommendationRunId, rank])
+  @@map("recommendation_items")
+}
+
+model RecommendationFeedback {
+  id                    String                    @id @default(uuid()) @db.Uuid
+  userId                String                    @db.Uuid
+  recommendationItemId  String                    @db.Uuid
+  feedback              RecommendationFeedbackType
+  note                  String?                   @db.Text
+  createdAt             DateTime                  @default(now())
+  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recommendationItem    RecommendationItem       @relation(fields: [recommendationItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recommendationItemId])
+  @@map("recommendation_feedback")
+}
+
+model Source {
+  id              String          @id @default(uuid()) @db.Uuid
+  name            String
+  sourceType      SourceType      @default(OTHER)
+  url             String          @unique
+  publisher       String?
+  publishedAt     DateTime?       @db.Date
+  accessedAt      DateTime        @default(now())
+  reliabilityNote String?         @db.Text
+  releases        MediaRelease[]
+  relationships   MediaRelationship[]
+  tagAssignments  MediaTagAssignment[]
+  claims          SourceClaim[]
+
+  @@index([sourceType])
+  @@map("sources")
+}
+
+model SourceClaim {
+  id                String             @id @default(uuid()) @db.Uuid
+  sourceId          String             @db.Uuid
+  mediaItemId       String?            @db.Uuid
+  personId          String?            @db.Uuid
+  characterId       String?            @db.Uuid
+  claimType         ClaimType          @default(OTHER)
+  claimText         String             @db.Text
+  verification      VerificationStatus @default(UNVERIFIED)
+  confidence        Float?
+  checkedAt         DateTime?
+  reviewerNotes     String?            @db.Text
+  source            Source             @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  mediaItem         MediaItem?         @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  person            Person?            @relation(fields: [personId], references: [id], onDelete: Cascade)
+  character         Character?         @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  verificationRecords VerificationRecord[]
+
+  @@unique([sourceId, mediaItemId, claimType])
+  @@index([verification, claimType])
+  @@map("source_claims")
+}
+
+model VerificationRecord {
+  id              String             @id @default(uuid()) @db.Uuid
+  sourceClaimId   String             @db.Uuid
+  status          VerificationStatus
+  checkedAt       DateTime           @default(now())
+  checkedBy       String?
+  notes           String?            @db.Text
+  sourceClaim     SourceClaim        @relation(fields: [sourceClaimId], references: [id], onDelete: Cascade)
+
+  @@index([sourceClaimId, checkedAt])
+  @@map("verification_records")
+}
+
+model DataChangeLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  entityType  String
+  entityId    String
+  operation   String
+  changedBy   String?
+  changeSet   Json?
+  reason      String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+  @@map("data_change_log")
+}

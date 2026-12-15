@@ -1,0 +1,4 @@
+Marvel Multiverse Archive Foundation Pack
+Version: 0.1.0
+Research snapshot: 2026-12-15
+Target: Next.js App Router + TypeScript + Tailwind CSS + Supabase PostgreSQL + Prisma ORM 7.10.1
