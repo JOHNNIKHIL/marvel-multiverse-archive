@@ -58,13 +58,26 @@ export default function Home() {
   const [toast, setToast] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("mma-personal-archive-v1");
-      if (saved) setArchive(JSON.parse(saved) as ArchiveState);
-    } catch { /* Keep a clean local session if storage is unavailable. */ }
-    setReady(true);
-  }, []);
+  let restoredArchive: ArchiveState | null = null;
 
+  try {
+    const saved = window.localStorage.getItem("mma-personal-archive-v1");
+
+    if (saved) {
+      restoredArchive = JSON.parse(saved) as ArchiveState;
+    }
+  } catch (error) {
+    console.error("Unable to restore the personal archive:", error);
+  }
+
+  queueMicrotask(() => {
+    if (restoredArchive) {
+      setArchive(restoredArchive);
+    }
+
+    setReady(true);
+  });
+}, []);
   useEffect(() => {
     if (ready) window.localStorage.setItem("mma-personal-archive-v1", JSON.stringify(archive));
   }, [archive, ready]);

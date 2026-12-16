@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-export const runtime = "nodejs";
 
 const OWNER_ID = "00000000-0000-4000-8000-000000000616";
 
